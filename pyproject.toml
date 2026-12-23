@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.5.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyterlab-theme-nimbus"
+version = "0.1.0"
+description = "Nimbus Dark — A rounded, soft card-style dark theme for JupyterLab 4.x"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["jupyter", "jupyterlab", "theme", "dark"]
+classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Themes",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"jupyterlab_theme_nimbus/labextension" = "share/jupyter/labextensions/jupyterlab-theme-nimbus"
+"style/nimbus-dark.css" = "share/jupyter/labextensions/jupyterlab-theme-nimbus/static/nimbus-dark.css"
