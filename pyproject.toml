@@ -20,6 +20,9 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 
+[tool.hatch.build.targets.wheel]
+packages = ["jupyterlab_theme_nimbus"]
+
 [tool.hatch.build.targets.wheel.shared-data]
 "jupyterlab_theme_nimbus/labextension" = "share/jupyter/labextensions/jupyterlab-theme-nimbus"
 "style/nimbus-dark.css" = "share/jupyter/labextensions/jupyterlab-theme-nimbus/static/nimbus-dark.css"
