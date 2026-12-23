@@ -436,6 +436,96 @@
   padding-right: 10px !important;
 }
 
+/* ---------- Cell Execution Indicator (driven by data-nimbus-state in src/index.ts) ---------- */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 44px !important;
+  min-height: 28px !important;
+  padding-right: 8px !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state]::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Idle / never executed: subtle hollow ring */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="idle"]::before {
+  border: 2px solid var(--nimbus-border-strong);
+  background: transparent;
+}
+
+/* Running ([*]): smooth spinning dusty-rose ring */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="running"]::before {
+  border: 2px solid var(--nimbus-accent-soft);
+  border-top-color: var(--nimbus-accent);
+  border-right-color: var(--nimbus-accent-hover);
+  animation: nimbus-spin 0.85s linear infinite;
+}
+
+/* Completed ([N]): soft circle with smooth slow tick draw-in */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::before {
+  border: 2px solid var(--nimbus-accent);
+  background: var(--nimbus-accent-soft);
+  animation: nimbus-circle-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  margin-left: -8px;
+  border-right: 2px solid var(--nimbus-accent-hover);
+  border-bottom: 2px solid var(--nimbus-accent-hover);
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  animation: nimbus-tick-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes nimbus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nimbus-circle-pop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nimbus-tick-in {
+  0% {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(45deg) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+  }
+}
+
 /* ---------- Output Area ---------- */
 .jp-OutputArea {
   margin-top: 6px !important;
