@@ -1,4 +1,7 @@
 node_modules/
+.yarn/
+tsconfig.tsbuildinfo
+yarn.lock
 lib/
 dist/
 jupyterlab_theme_nimbus/labextension/

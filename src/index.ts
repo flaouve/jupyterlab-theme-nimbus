@@ -36,11 +36,13 @@ function attachPromptObserver(): void {
           updatePromptState(parent);
         }
       } else if (m.type === 'childList') {
-        const target = m.target as HTMLElement;
-        if (target.matches?.('.jp-CodeCell .jp-InputPrompt')) {
-          updatePromptState(target);
-        } else if (target.querySelectorAll) {
-          scan(target);
+        const target = m.target;
+        if (target instanceof Element) {
+          if (target.matches('.jp-CodeCell .jp-InputPrompt')) {
+            updatePromptState(target as HTMLElement);
+          } else {
+            scan(target);
+          }
         }
       }
     }
