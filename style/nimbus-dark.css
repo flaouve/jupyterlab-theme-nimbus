@@ -16,6 +16,9 @@
   --nimbus-accent: #8ab4f8;
   --nimbus-accent-hover: #aecbfa;
   --nimbus-accent-soft: rgba(138, 180, 248, 0.16);
+  --nimbus-secondary: #a97685;
+  --nimbus-secondary-soft: rgba(169, 118, 133, 0.22);
+  --nimbus-secondary-border: rgba(169, 118, 133, 0.55);
   --nimbus-text: #e3e3e3;
   --nimbus-text-muted: #9aa0a6;
 
@@ -84,13 +87,15 @@
 
 .lm-MenuBar-item:hover,
 .lm-MenuBar-item.lm-mod-active {
-  background: var(--nimbus-bg-elevated) !important;
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-text) !important;
 }
 
-/* ---------- Sidebars & Activity Bar ---------- */
+/* ---------- Sidebars & Activity Bar (Circular Icon Buttons) ---------- */
 .jp-SideBar {
   background: var(--nimbus-bg-chrome) !important;
   border-right: 1px solid var(--nimbus-border) !important;
+  min-width: 42px !important;
 }
 
 .jp-SideBar.jp-mod-right {
@@ -98,16 +103,77 @@
   border-left: 1px solid var(--nimbus-border) !important;
 }
 
+.jp-SideBar .lm-TabBar-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  gap: 8px !important;
+  padding: 8px 0 !important;
+  box-sizing: border-box !important;
+}
+
 .jp-SideBar .lm-TabBar-tab {
-  border-radius: var(--nimbus-r-md) !important;
-  margin: 4px 4px !important;
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  flex: 0 0 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   border: none !important;
-  transition: background-color 0.12s ease;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+.jp-SideBar .lm-TabBar-tab:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+.jp-SideBar .lm-TabBar-tab:hover .lm-TabBar-tabIcon svg {
+  fill: var(--nimbus-secondary) !important;
 }
 
 .jp-SideBar .lm-TabBar-tab.lm-mod-current {
   background: var(--nimbus-accent-soft) !important;
   color: var(--nimbus-accent) !important;
+  border-radius: 50% !important;
+}
+
+.jp-SideBar .lm-TabBar-tabIcon {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.jp-SideBar .lm-TabBar-tabIcon svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.jp-SideBar .lm-TabBar-tabLabel {
+  display: none !important;
+}
+
+.jp-SideBar .lm-TabBar-tab.lm-mod-current .lm-TabBar-tabIcon svg {
+  fill: var(--nimbus-accent) !important;
 }
 
 .jp-SidePanel,
@@ -122,20 +188,29 @@
   box-shadow: none !important;
   margin: 6px 6px 4px 6px !important;
   padding: 0 !important;
-  min-height: 30px !important;
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 0 !important;
-}
-
-.jp-FileBrowser .jp-Toolbar-item {
-  padding: 0 1px !important;
+  min-height: 32px !important;
+  width: calc(100% - 12px) !important;
+  box-sizing: border-box !important;
 }
 
 .jp-FileBrowser .jp-Toolbar::part(positioning-region) {
-  row-gap: 4px !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  row-gap: 0 !important;
   column-gap: 2px !important;
+}
+
+.jp-FileBrowser .jp-Toolbar-item {
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.jp-FileBrowser .jp-Toolbar-item:first-child,
+.jp-FileBrowser .jp-CommandToolbarButton {
+  width: auto !important;
+  min-width: 0 !important;
 }
 
 .jp-FileBrowser .jp-DirListing-content {
@@ -150,7 +225,7 @@
 }
 
 .jp-DirListing-item:hover {
-  background: var(--nimbus-bg-elevated) !important;
+  background: var(--nimbus-secondary-soft) !important;
 }
 
 .jp-DirListing-item.jp-mod-selected {
@@ -190,7 +265,8 @@
 .jp-FileBrowser jp-button[data-command="launcher:create"]:hover,
 .jp-FileBrowser button[data-command="launcher:create"]:hover,
 .jp-Button.jp-mod-styled.jp-mod-accept:hover {
-  background: var(--nimbus-accent-hover) !important;
+  background: var(--nimbus-secondary) !important;
+  color: #131314 !important;
 }
 
 /* ---------- Main Area Tab Bar ---------- */
@@ -222,7 +298,7 @@
 }
 
 #jp-main-dock-panel .lm-TabBar-tab:hover {
-  background: var(--nimbus-bg-elevated) !important;
+  background: var(--nimbus-secondary-soft) !important;
   color: var(--nimbus-text) !important;
 }
 
@@ -239,7 +315,9 @@
   border: 1px solid var(--nimbus-border) !important;
   border-radius: var(--nimbus-r-pill) !important;
   margin: 8px 16px 4px 16px !important;
-  padding: 2px 16px !important;
+  width: calc(100% - 32px) !important;
+  box-sizing: border-box !important;
+  padding: 2px 14px !important;
   min-height: 36px !important;
   gap: 2px !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
@@ -252,7 +330,7 @@
 }
 
 .jp-ToolbarButtonComponent:hover {
-  background: var(--nimbus-bg-elevated) !important;
+  background: var(--nimbus-secondary-soft) !important;
 }
 
 /* ---------- Notebook Canvas ---------- */
@@ -276,7 +354,7 @@
 
 .jp-Notebook .jp-Cell:hover {
   background: var(--nimbus-bg-card-hover) !important;
-  border-color: var(--nimbus-border-strong) !important;
+  border-color: var(--nimbus-secondary-border) !important;
 }
 
 .jp-Notebook .jp-Cell.jp-mod-selected,
@@ -298,9 +376,9 @@
 }
 
 .jp-Notebook-footer:hover {
-  border-color: var(--nimbus-accent) !important;
-  background: var(--nimbus-accent-soft) !important;
-  color: var(--nimbus-accent) !important;
+  border-color: var(--nimbus-secondary) !important;
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-secondary) !important;
 }
 
 /* Soften collapser gutters */
@@ -313,7 +391,7 @@
 }
 
 .jp-Cell .jp-Collapser:hover {
-  background: rgba(138, 180, 248, 0.25) !important;
+  background: var(--nimbus-secondary-soft) !important;
 }
 
 /* ---------- Code Editor Inside Cell ---------- */
@@ -391,20 +469,49 @@
 }
 
 .lm-Menu-item.lm-mod-active {
-  background: var(--nimbus-accent-soft) !important;
-  color: var(--nimbus-accent) !important;
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-secondary) !important;
+}
+
+.jp-HTMLSelect {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-bg-elevated) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+  height: 24px !important;
+  box-sizing: border-box !important;
 }
 
 .jp-HTMLSelect select {
   appearance: none !important;
   -webkit-appearance: none !important;
   border-radius: var(--nimbus-r-pill) !important;
-  background: var(--nimbus-bg-elevated) !important;
+  background: transparent !important;
   color: var(--nimbus-text) !important;
-  border: 1px solid var(--nimbus-border) !important;
-  padding: 0 26px 0 12px !important;
-  height: 24px !important;
+  border: none !important;
+  padding: 0 24px 0 12px !important;
+  height: 22px !important;
   line-height: 22px !important;
+  outline: none !important;
+}
+
+.jp-HTMLSelect span {
+  position: absolute !important;
+  pointer-events: none !important;
+  top: 50% !important;
+  right: 8px !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.jp-HTMLSelect span svg {
+  position: static !important;
+  display: block !important;
 }
 
 /* ---------- Launcher Cards ---------- */
@@ -421,8 +528,8 @@
 
 .jp-LauncherCard:hover {
   transform: translateY(-2px);
-  border-color: var(--nimbus-accent) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  border-color: var(--nimbus-secondary) !important;
+  box-shadow: 0 6px 20px rgba(169, 118, 133, 0.20) !important;
 }
 
 /* ---------- Status Bar ---------- */
@@ -456,5 +563,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--nimbus-secondary);
 }
