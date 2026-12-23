@@ -4,23 +4,26 @@
    ========================================================================== */
 
 :root {
-  /* Nimbus Dark palette */
-  --nimbus-bg-canvas: #131314;
-  --nimbus-bg-chrome: #1e1f20;
-  --nimbus-bg-card: #202124;
-  --nimbus-bg-card-hover: #25262a;
-  --nimbus-bg-editor: #17181b;
-  --nimbus-bg-elevated: #282a2c;
-  --nimbus-border: #35373b;
-  --nimbus-border-strong: #4a4d52;
-  --nimbus-accent: #8ab4f8;
-  --nimbus-accent-hover: #aecbfa;
-  --nimbus-accent-soft: rgba(138, 180, 248, 0.16);
-  --nimbus-secondary: #a97685;
-  --nimbus-secondary-soft: rgba(169, 118, 133, 0.22);
-  --nimbus-secondary-border: rgba(169, 118, 133, 0.55);
-  --nimbus-text: #e3e3e3;
-  --nimbus-text-muted: #9aa0a6;
+  /* Nimbus Dark — Dusty Rose (#a97685) cohesive palette */
+  --nimbus-bg-canvas: #141314;
+  --nimbus-bg-chrome: #1f1d1f;
+  --nimbus-bg-card: #232123;
+  --nimbus-bg-card-hover: #292629;
+  --nimbus-bg-editor: #191719;
+  --nimbus-bg-elevated: #2c282b;
+  --nimbus-border: #3a3439;
+  --nimbus-border-strong: #514950;
+  --nimbus-accent: #a97685;
+  --nimbus-accent-hover: #c496a3;
+  --nimbus-accent-deep: #8c5e6c;
+  --nimbus-accent-soft: rgba(169, 118, 133, 0.20);
+  --nimbus-accent-border: rgba(169, 118, 133, 0.72);
+  --nimbus-accent-glow: rgba(169, 118, 133, 0.22);
+  --nimbus-secondary: #c496a3;
+  --nimbus-secondary-soft: rgba(196, 150, 163, 0.20);
+  --nimbus-secondary-border: rgba(196, 150, 163, 0.55);
+  --nimbus-text: #ebe6e8;
+  --nimbus-text-muted: #a69ca0;
 
   /* Radii */
   --nimbus-r-xl: 16px;
@@ -40,10 +43,12 @@
   --jp-ui-font-color0: var(--nimbus-text);
   --jp-ui-font-color1: var(--nimbus-text);
   --jp-ui-font-color2: var(--nimbus-text-muted);
-  --jp-brand-color0: #669df6;
+  --jp-brand-color0: var(--nimbus-accent-deep);
   --jp-brand-color1: var(--nimbus-accent);
-  --jp-brand-color2: #aecbfa;
+  --jp-brand-color2: var(--nimbus-accent-hover);
+  --jp-accent-color0: var(--nimbus-accent-deep);
   --jp-accent-color1: var(--nimbus-accent);
+  --jp-accent-color2: var(--nimbus-accent-hover);
   --jp-cell-editor-background: var(--nimbus-bg-editor);
   --jp-cell-editor-active-background: var(--nimbus-bg-editor);
   --jp-cell-editor-border-color: var(--nimbus-border);
@@ -359,8 +364,8 @@
 
 .jp-Notebook .jp-Cell.jp-mod-selected,
 .jp-Notebook .jp-Cell.jp-mod-active {
-  border-color: rgba(138, 180, 248, 0.72) !important;
-  box-shadow: 0 0 0 1px rgba(138, 180, 248, 0.22), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  border-color: var(--nimbus-accent-border) !important;
+  box-shadow: 0 0 0 1px var(--nimbus-accent-glow), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* ---------- "Click to add a cell." Footer Pill ---------- */
@@ -406,8 +411,8 @@
 
 .jp-Cell.jp-mod-editMode .jp-InputArea-editor,
 .jp-Cell .jp-InputArea-editor:focus-within {
-  border-color: rgba(138, 180, 248, 0.55) !important;
-  box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.14) !important;
+  border-color: var(--nimbus-accent-border) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
 }
 
 /* Execution count prompt */
