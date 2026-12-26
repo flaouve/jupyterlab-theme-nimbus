@@ -4,13 +4,21 @@
 
 > Status: Work in progress (`0.1.0`)
 
-## Quick Local Preview (CSS only)
+## Quick Install
+
+Install directly from GitHub with `uv`:
+
+```bash
+uv tool install jupyterlab --with git+https://github.com/flaouve/jupyterlab-theme-nimbus.git
+```
+
+Then restart JupyterLab and select **Settings → Theme → Nimbus Dark**.
+
+## Local Development
 
 ```bash
 bash scripts/install_local.sh
 ```
-
-Then restart JupyterLab or hard-refresh your browser (`Ctrl + Shift + R`).
 
 ## Structure
 

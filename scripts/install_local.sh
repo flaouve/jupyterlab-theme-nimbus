@@ -3,15 +3,21 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-JUPYTER_DIR="$HOME/.jupyter"
 
-mkdir -p "$JUPYTER_DIR/custom"
-cp "$PROJECT_DIR/style/nimbus-dark.css" "$JUPYTER_DIR/custom/custom.css"
+echo "==> Building Nimbus Dark extension..."
+cd "$PROJECT_DIR"
+uv tool run --from jupyter-builder jlpm install
+uv tool run --from jupyter-builder jlpm run build:lib
+uv tool run --from jupyter-builder jupyter-builder build --development True .
 
-CONFIG_FILE="$JUPYTER_DIR/jupyter_lab_config.py"
-if [ ! -f "$CONFIG_FILE" ] || ! grep -q "c.LabApp.custom_css = True" "$CONFIG_FILE"; then
-  printf "\n# Enable custom CSS for Nimbus Dark preview\nc.LabApp.custom_css = True\n" >> "$CONFIG_FILE"
-fi
+echo "==> Installing into uv tool JupyterLab..."
+uv tool install jupyterlab \
+  --with "$PROJECT_DIR" \
+  --with jupyterlab-git \
+  --with jupyterlab-github \
+  --with jupyterlab-gitlab
 
-echo "Installed Nimbus Dark CSS to $JUPYTER_DIR/custom/custom.css"
-echo "Hard refresh JupyterLab (Ctrl + Shift + R) to preview."
+# Remove legacy custom.css preview so it does not conflict with the extension
+rm -f "$HOME/.jupyter/custom/custom.css"
+
+echo "==> Done! Restart jupyter-lab and select Settings -> Theme -> Nimbus Dark."

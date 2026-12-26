@@ -52,6 +52,9 @@
   --jp-accept-color-normal: var(--nimbus-accent);
   --jp-accept-color-hover: var(--nimbus-accent-hover);
   --jp-accept-color-active: var(--nimbus-accent-deep);
+  --jp-warn-color0: var(--nimbus-accent-deep);
+  --jp-warn-color1: var(--nimbus-accent);
+  --jp-warn-color2: var(--nimbus-accent-hover);
   --jp-cell-editor-background: var(--nimbus-bg-editor);
   --jp-cell-editor-active-background: var(--nimbus-bg-editor);
   --jp-cell-editor-border-color: var(--nimbus-border);
@@ -103,7 +106,9 @@
 .jp-SideBar {
   background: var(--nimbus-bg-chrome) !important;
   border-right: 1px solid var(--nimbus-border) !important;
+  width: 42px !important;
   min-width: 42px !important;
+  max-width: 42px !important;
 }
 
 .jp-SideBar.jp-mod-right {
@@ -238,16 +243,116 @@
 
 .jp-DirListing-item.jp-mod-selected {
   background: var(--nimbus-accent-soft) !important;
-  color: var(--nimbus-accent) !important;
+  color: var(--nimbus-text) !important;
+  outline: none !important;
 }
 
-.jp-FileBrowser .jp-FilterBox,
+.jp-DirListing-item.jp-mod-selected:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--nimbus-accent-border) !important;
+}
+
+/* Keep running notebook dot bright green even when selected! */
+.jp-DirListing-item.jp-mod-running .jp-DirListing-itemIcon::before,
+.jp-DirListing-item.jp-mod-running.jp-mod-selected .jp-DirListing-itemIcon::before {
+  color: var(--jp-success-color1, #4caf50) !important;
+}
+
+/* File browser filter input — single responsive pill, zero double box, zero clipping */
+.jp-FileBrowser-filterToolbar {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0 8px !important;
+}
+
+.jp-FileBrowser .jp-FileBrowser-filterBox,
+.jp-FileBrowser .jp-FileBrowser-filterBox.jp-Toolbar-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 0 !important;
+  box-sizing: border-box !important;
+}
+
+.jp-FileBrowser .jp-FilterBox {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 4px 0 6px 0 !important;
+  padding: 0 12px !important;
+  height: 30px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-bg-editor) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.jp-FileBrowser .jp-FilterBox::part(root),
+.jp-FileBrowser .jp-FilterBox::part(control) {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--nimbus-text) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.jp-FileBrowser .jp-FilterBox:focus-within {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-FileBrowser .jp-FilterBox input,
+.jp-FileBrowser .jp-FilterBox .jp-InputGroup input {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--nimbus-text) !important;
+  font-size: 12px !important;
+}
+
+.jp-FileBrowser .jp-FilterBox .jp-InputGroup {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 .jp-InputGroup input {
   border-radius: var(--nimbus-r-pill) !important;
-  background: var(--nimbus-bg-card) !important;
+  background: var(--nimbus-bg-editor) !important;
   border: 1px solid var(--nimbus-border) !important;
   padding: 4px 12px !important;
   color: var(--nimbus-text) !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove bright blue shadow-DOM focus outline on JupyterLab 4 <jp-button> controls */
+jp-button::part(control):focus-visible,
+.jp-ToolbarButtonComponent::part(control):focus-visible {
+  outline: 2px solid var(--nimbus-accent-border) !important;
+  outline-offset: 1px !important;
+  border-radius: var(--nimbus-r-md) !important;
 }
 
 /* Primary "+" launcher button (JupyterLab 4 <jp-button> Web Component) */
@@ -260,8 +365,9 @@
   border-radius: var(--nimbus-r-pill) !important;
   font-weight: 600 !important;
   border: none !important;
-  min-width: 44px !important;
-  max-width: 56px !important;
+  width: 48px !important;
+  min-width: 40px !important;
+  max-width: 52px !important;
   padding: 0 8px !important;
 }
 
@@ -354,7 +460,7 @@
 .jp-NotebookPanel-notebook,
 .jp-Notebook {
   background: var(--nimbus-bg-canvas) !important;
-  padding: 12px 28px 96px 28px !important;
+  padding: 28px 28px 96px 28px !important;
 }
 
 /* ---------- Card Cells ---------- */
@@ -362,7 +468,7 @@
   background: var(--nimbus-bg-card) !important;
   border: 1px solid var(--nimbus-border) !important;
   border-radius: var(--nimbus-r-lg) !important;
-  margin: 10px auto !important;
+  margin: 18px auto !important;
   padding: 10px 14px 10px 10px !important;
   max-width: 1120px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
@@ -380,22 +486,31 @@
   box-shadow: 0 0 0 1px var(--nimbus-accent-glow), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* ---------- "Click to add a cell." Footer Pill ---------- */
+/* ---------- "Click to add a cell." Footer Pill (Always visible, centered) ---------- */
 .jp-Notebook-footer {
+  opacity: 0.72 !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 18px auto 0 auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 8px 16px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   border-radius: var(--nimbus-r-pill) !important;
   border: 1px dashed var(--nimbus-border-strong) !important;
-  background: transparent !important;
-  max-width: 1120px !important;
-  margin: 12px auto !important;
-  padding: 6px 16px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
   color: var(--nimbus-text-muted) !important;
-  transition: opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease !important;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease !important;
 }
 
 .jp-Notebook-footer:hover {
-  border-color: var(--nimbus-secondary) !important;
-  background: var(--nimbus-secondary-soft) !important;
-  color: var(--nimbus-secondary) !important;
+  opacity: 1 !important;
+  border-color: var(--nimbus-accent) !important;
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-text) !important;
 }
 
 /* Soften collapser gutters */
@@ -442,9 +557,11 @@
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  width: 44px !important;
   min-width: 44px !important;
+  max-width: 44px !important;
   min-height: 28px !important;
-  padding-right: 8px !important;
+  padding: 0 !important;
   font-size: 0 !important;
   color: transparent !important;
 }
@@ -473,7 +590,7 @@
   animation: nimbus-spin 0.85s linear infinite;
 }
 
-/* Completed ([N]): soft circle with smooth slow tick draw-in */
+/* Completed ([N]): soft circle with crisp centered SVG tick animation */
 .jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::before {
   border: 2px solid var(--nimbus-accent);
   background: var(--nimbus-accent-soft);
@@ -483,13 +600,16 @@
 .jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::after {
   content: '';
   position: absolute;
-  width: 5px;
-  height: 9px;
-  margin-top: -2px;
-  margin-left: -8px;
-  border-right: 2px solid var(--nimbus-accent-hover);
-  border-bottom: 2px solid var(--nimbus-accent-hover);
-  transform: rotate(45deg) scale(0);
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c496a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4l3.1 3.1 6.5-6.6'/%3E%3C/svg%3E");
+  transform: translate(-50%, -50%) scale(0);
   opacity: 0;
   animation: nimbus-tick-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
@@ -513,15 +633,15 @@
 
 @keyframes nimbus-tick-in {
   0% {
-    transform: rotate(45deg) scale(0);
+    transform: translate(-50%, -50%) scale(0);
     opacity: 0;
   }
   60% {
-    transform: rotate(45deg) scale(1.12);
+    transform: translate(-50%, -50%) scale(1.15);
     opacity: 1;
   }
   100% {
-    transform: rotate(45deg) scale(1);
+    transform: translate(-50%, -50%) scale(1);
     opacity: 1;
   }
 }
@@ -542,14 +662,78 @@
   color: var(--nimbus-text) !important;
 }
 
-/* ---------- Floating Cell Action Toolbar ---------- */
+/* ---------- Floating Cell Action Toolbar (Colab-style above top-right edge) ---------- */
+.jp-Notebook .jp-Cell,
+.jp-Cell .jp-Cell-inputWrapper,
+.jp-Cell .jp-InputArea {
+  position: relative !important;
+  overflow: visible !important;
+  contain: style !important;
+}
+
 .jp-cell-toolbar {
+  position: absolute !important;
+  top: 2px !important;
+  right: 6px !important;
+  z-index: 20 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-width: 30px !important;
+  overflow: hidden !important;
+  display: none;
+  align-items: center !important;
+  justify-content: flex-end !important;
   background: var(--nimbus-bg-elevated) !important;
-  border: 1px solid var(--nimbus-border) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
   border-radius: var(--nimbus-r-pill) !important;
-  padding: 2px 6px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.40) !important;
   gap: 2px;
+  cursor: pointer;
+  transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), padding 0.2s ease, border-color 0.18s ease !important;
+}
+
+/* Compact "•••" indicator when collapsed */
+.jp-cell-toolbar::after {
+  content: '•••';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--nimbus-text-muted);
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.jp-cell-toolbar .jp-Toolbar-item {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+/* Expand leftward on hover */
+.jp-cell-toolbar:hover {
+  max-width: 240px !important;
+  padding: 0 6px !important;
+  border-color: var(--nimbus-accent-border) !important;
+}
+
+.jp-cell-toolbar:hover::after {
+  opacity: 0;
+}
+
+.jp-cell-toolbar:hover .jp-Toolbar-item {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Show compact pill on active or hovered cell */
+.jp-Cell.jp-mod-active .jp-cell-toolbar,
+.jp-Cell:hover .jp-cell-toolbar {
+  display: flex !important;
 }
 
 .jp-cell-toolbar .jp-ToolbarButtonComponent {
@@ -570,14 +754,32 @@
   overflow: hidden;
 }
 
+.lm-Menu {
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.lm-Menu-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 .lm-Menu-item {
-  border-radius: var(--nimbus-r-sm) !important;
-  margin: 2px 6px !important;
+  border-radius: var(--nimbus-r-md) !important;
+  margin: 1px 0 !important;
+  padding: 0 6px !important;
+  color: var(--nimbus-text) !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
 }
 
 .lm-Menu-item.lm-mod-active {
-  background: var(--nimbus-secondary-soft) !important;
-  color: var(--nimbus-secondary) !important;
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.lm-Menu-item[data-type="separator"] > div::after {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin: 4px 8px !important;
 }
 
 .jp-HTMLSelect {
@@ -671,4 +873,252 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--nimbus-secondary);
+}
+
+/* ==========================================================================
+   Global Nimbus Polish — Removes remaining square corners & stray blue rings
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--nimbus-accent);
+}
+
+/* Remove browser-default bright blue focus outlines everywhere (except menu containers) */
+*:focus-visible {
+  outline: 2px solid var(--nimbus-accent-border) !important;
+  outline-offset: 1px !important;
+}
+
+.lm-Menu:focus,
+.lm-Menu:focus-visible,
+.lm-MenuBar:focus,
+.lm-MenuBar:focus-visible,
+[role="menu"]:focus,
+[role="menu"]:focus-visible {
+  outline: none !important;
+}
+
+/* 1. Tab bar "+" add button -> clean circle */
+#jp-main-dock-panel .lm-TabBar-addButton {
+  border-radius: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  margin: auto 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background: transparent !important;
+  transition: background-color 0.14s ease !important;
+}
+
+#jp-main-dock-panel .lm-TabBar-addButton:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* 2. Native selects, options, inputs & checkboxes */
+select,
+.jp-HTMLSelect select {
+  color-scheme: dark;
+  accent-color: var(--nimbus-accent);
+}
+
+select option {
+  background: var(--nimbus-bg-elevated) !important;
+  color: var(--nimbus-text) !important;
+}
+
+select option:checked,
+select option:hover {
+  background: var(--nimbus-accent) !important;
+  color: #141314 !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--nimbus-accent) !important;
+  cursor: pointer;
+}
+
+/* 3. Running Terminals & Kernels panel */
+.jp-RunningSessions-sectionHeader button,
+.jp-RunningSessions-shutdownAll,
+.jp-RunningSessions-sectionHeader jp-button {
+  color: var(--nimbus-accent-hover) !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  padding: 2px 8px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+.jp-RunningSessions-sectionHeader button:hover,
+.jp-RunningSessions-shutdownAll:hover {
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.jp-RunningSessions-item {
+  border-radius: var(--nimbus-r-md) !important;
+  margin: 1px 4px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  transition: background-color 0.12s ease !important;
+}
+
+/* Only highlight the innermost hovered item (prevents nested triple boxes) */
+.jp-RunningSessions-item:hover:not(:has(.jp-RunningSessions-item:hover)) {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* Avoid double dark box inside Running Sessions list row */
+.jp-RunningSessions-item > .jp-RunningSessions-itemLabel,
+.jp-RunningSessions-item > span,
+.jp-RunningSessions-item .jp-RunningSessions-itemDetail {
+  background: transparent !important;
+}
+
+.jp-RunningSessions-itemShutdown {
+  border-radius: 50% !important;
+}
+
+/* 4. Debugger & Property Inspector inputs, dropdowns, tag pills & metadata boxes */
+.jp-DebuggerSidebar input,
+.jp-DebuggerSidebar select,
+.jp-DebuggerSources-header input,
+.jp-DebuggerSources-header .jp-FilterBox,
+.jp-PropertyInspector input,
+.jp-PropertyInspector select,
+.jp-NotebookTools input,
+.jp-NotebookTools select,
+.jp-NotebookTools-editor,
+.jp-NotebookTools textarea {
+  border-radius: var(--nimbus-r-pill) !important;
+  border-color: var(--nimbus-border) !important;
+  background-color: var(--nimbus-bg-editor) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.jp-DebuggerVariables-header button,
+.jp-DebuggerVariables-header jp-button {
+  border-radius: var(--nimbus-r-md) !important;
+}
+
+.jp-ActiveCellTool-Cell,
+.jp-ActiveCellTool-Cell .jp-InputArea-editor {
+  border-radius: var(--nimbus-r-md) !important;
+  border-color: var(--nimbus-border) !important;
+  overflow: hidden !important;
+}
+
+.jp-PropertyInspector input:focus,
+.jp-PropertyInspector select:focus,
+.jp-NotebookTools input:focus,
+.jp-NotebookTools select:focus,
+.jp-DebuggerSidebar input:focus {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+  outline: none !important;
+}
+
+.jp-Tag,
+.jp-AddTag {
+  border-radius: var(--nimbus-r-pill) !important;
+}
+
+.jp-JSONEditor-host {
+  border-radius: var(--nimbus-r-md) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+}
+
+/* 5. Status bar items & popovers ("Go to cell/line", "No notifications") */
+.jp-StatusBar-Item,
+.jp-StatusBar-Item .jp-StatusBar-GroupItem {
+  border-radius: var(--nimbus-r-pill) !important;
+  margin: 1px 2px !important;
+  transition: background-color 0.12s ease !important;
+}
+
+.jp-StatusBar-Item:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+.jp-StatusBar-Item:focus-visible,
+.jp-StatusBar-Item button:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--nimbus-accent) !important;
+}
+
+.jp-Popover-content,
+.jp-lineForm-wrapper,
+.jp-notification-popover,
+.jp-StatusBar-Popup {
+  border-radius: var(--nimbus-r-lg) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  background: var(--nimbus-bg-elevated) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+}
+
+.jp-lineForm-wrapper input,
+.jp-lineForm-input {
+  border-radius: var(--nimbus-r-pill) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
+  background: var(--nimbus-bg-editor) !important;
+  color: var(--nimbus-text) !important;
+  padding: 2px 10px !important;
+  outline: none !important;
+}
+
+.jp-lineForm-wrapper input:focus,
+.jp-lineForm-input:focus {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-lineForm-button {
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-accent) !important;
+  color: #141314 !important;
+  border: none !important;
+}
+
+.jp-lineForm-button:hover {
+  background: var(--nimbus-accent-hover) !important;
+}
+
+/* 6. Dialogs (Select Kernel, etc.) — pill buttons & rounded select */
+.jp-Dialog-content {
+  border-radius: var(--nimbus-r-xl) !important;
+}
+
+.jp-Dialog-body {
+  background: transparent !important;
+  border-radius: var(--nimbus-r-lg) !important;
+}
+
+.jp-Dialog-footer .jp-Dialog-button {
+  border-radius: var(--nimbus-r-pill) !important;
+  padding: 0 18px !important;
+  outline: none !important;
+}
+
+.jp-Dialog-footer .jp-Dialog-button:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-Dialog-content .jp-select-wrapper,
+.jp-Dialog-content .jp-HTMLSelect {
+  border-radius: var(--nimbus-r-pill) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
+  background: var(--nimbus-bg-editor) !important;
+}
+
+.jp-Dialog-content .jp-HTMLSelect:focus-within {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
 }

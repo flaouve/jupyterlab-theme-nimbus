@@ -1,0 +1,1625 @@
+/*-----------------------------------------------------------------------------
+| Copyright (c) Jupyter Development Team.
+| Distributed under the terms of the Modified BSD License.
+|----------------------------------------------------------------------------*/
+
+/*
+The following CSS variables define the main, public API for styling JupyterLab.
+These variables should be used by all plugins wherever possible. In other
+words, plugins should not define custom colors, sizes, etc unless absolutely
+necessary. This enables users to change the visual theme of JupyterLab
+by changing these variables.
+
+Many variables appear in an ordered sequence (0,1,2,3). These sequences
+are designed to work well together, so for example, `--jp-border-color1` should
+be used with `--jp-layout-color1`. The numbers have the following meanings:
+
+* 0: super-primary, reserved for special emphasis
+* 1: primary, most important under normal situations
+* 2: secondary, next most important under normal situations
+* 3: tertiary, next most important under normal situations
+
+Throughout JupyterLab, we are mostly following principles from Google's
+Material Design when selecting colors. We are not, however, following
+all of MD as it is not optimized for dense, information rich UIs.
+*/
+
+:root {
+  /* Elevation
+   *
+   * We style box-shadows using Material Design's idea of elevation. These particular numbers are taken from here:
+   *
+   * https://github.com/material-components/material-components-web
+   * https://material-components-web.appspot.com/elevation.html
+   */
+
+  /* The dark theme shadows need a bit of work, but this will probably also require work on the core layout
+   * colors used in the theme as well. */
+  --jp-shadow-base-lightness: 32;
+  --jp-shadow-umbra-color: rgba(
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    0.2
+  );
+  --jp-shadow-penumbra-color: rgba(
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    0.14
+  );
+  --jp-shadow-ambient-color: rgba(
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    var(--jp-shadow-base-lightness),
+    0.12
+  );
+  --jp-elevation-z0: none;
+  --jp-elevation-z1:
+    0 2px 1px -1px var(--jp-shadow-umbra-color),
+    0 1px 1px 0 var(--jp-shadow-penumbra-color),
+    0 1px 3px 0 var(--jp-shadow-ambient-color);
+  --jp-elevation-z2:
+    0 3px 1px -2px var(--jp-shadow-umbra-color),
+    0 2px 2px 0 var(--jp-shadow-penumbra-color),
+    0 1px 5px 0 var(--jp-shadow-ambient-color);
+  --jp-elevation-z4:
+    0 2px 4px -1px var(--jp-shadow-umbra-color),
+    0 4px 5px 0 var(--jp-shadow-penumbra-color),
+    0 1px 10px 0 var(--jp-shadow-ambient-color);
+  --jp-elevation-z6:
+    0 3px 5px -1px var(--jp-shadow-umbra-color),
+    0 6px 10px 0 var(--jp-shadow-penumbra-color),
+    0 1px 18px 0 var(--jp-shadow-ambient-color);
+  --jp-elevation-z8:
+    0 5px 5px -3px var(--jp-shadow-umbra-color),
+    0 8px 10px 1px var(--jp-shadow-penumbra-color),
+    0 3px 14px 2px var(--jp-shadow-ambient-color);
+  --jp-elevation-z12:
+    0 7px 8px -4px var(--jp-shadow-umbra-color),
+    0 12px 17px 2px var(--jp-shadow-penumbra-color),
+    0 5px 22px 4px var(--jp-shadow-ambient-color);
+  --jp-elevation-z16:
+    0 8px 10px -5px var(--jp-shadow-umbra-color),
+    0 16px 24px 2px var(--jp-shadow-penumbra-color),
+    0 6px 30px 5px var(--jp-shadow-ambient-color);
+  --jp-elevation-z20:
+    0 10px 13px -6px var(--jp-shadow-umbra-color),
+    0 20px 31px 3px var(--jp-shadow-penumbra-color),
+    0 8px 38px 7px var(--jp-shadow-ambient-color);
+  --jp-elevation-z24:
+    0 11px 15px -7px var(--jp-shadow-umbra-color),
+    0 24px 38px 3px var(--jp-shadow-penumbra-color),
+    0 9px 46px 8px var(--jp-shadow-ambient-color);
+
+  /* Borders
+   *
+   * The following variables, specify the visual styling of borders in JupyterLab.
+   */
+
+  --jp-border-width: 1px;
+  --jp-border-color0: var(--md-grey-700, #616161);
+  --jp-border-color1: var(--md-grey-700, #616161);
+  --jp-border-color2: var(--md-grey-800, #424242);
+  --jp-border-color3: var(--md-grey-900, #212121);
+  --jp-inverse-border-color: var(--md-grey-600, #757575);
+  --jp-border-radius: 2px;
+
+  /* UI Fonts
+   *
+   * The UI font CSS variables are used for the typography all of the JupyterLab
+   * user interface elements that are not directly user generated content.
+   *
+   * The font sizing here is done assuming that the body font size of --jp-ui-font-size1
+   * is applied to a parent element. When children elements, such as headings, are sized
+   * in em all things will be computed relative to that body size.
+   */
+
+  --jp-ui-font-scale-factor: 1.2;
+  --jp-ui-font-size0: 0.83333em;
+  --jp-ui-font-size1: 13px; /* Base font size */
+  --jp-ui-font-size2: 1.2em;
+  --jp-ui-font-size3: 1.44em;
+  --jp-ui-font-family:
+    system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+
+  /*
+   * Use these font colors against the corresponding main layout colors.
+   * In a light theme, these go from dark to light.
+   */
+
+  /* Defaults use Material Design specification */
+  --jp-ui-font-color0: rgba(255, 255, 255, 1);
+  --jp-ui-font-color1: rgba(255, 255, 255, 0.87);
+  --jp-ui-font-color2: rgba(255, 255, 255, 0.54);
+  --jp-ui-font-color3: rgba(255, 255, 255, 0.38);
+
+  /*
+   * Use these against the brand/accent/warn/error colors.
+   * These will typically go from light to darker, in both a dark and light theme.
+   */
+
+  --jp-ui-inverse-font-color0: rgba(0, 0, 0, 1);
+  --jp-ui-inverse-font-color1: rgba(0, 0, 0, 0.8);
+  --jp-ui-inverse-font-color2: rgba(0, 0, 0, 0.5);
+  --jp-ui-inverse-font-color3: rgba(0, 0, 0, 0.3);
+
+  /* Content Fonts
+   *
+   * Content font variables are used for typography of user generated content.
+   *
+   * The font sizing here is done assuming that the body font size of --jp-content-font-size1
+   * is applied to a parent element. When children elements, such as headings, are sized
+   * in em all things will be computed relative to that body size.
+   */
+
+  --jp-content-line-height: 1.6;
+  --jp-content-font-scale-factor: 1.2;
+  --jp-content-font-size0: 0.83333em;
+  --jp-content-font-size1: 14px; /* Base font size */
+  --jp-content-font-size2: 1.2em;
+  --jp-content-font-size3: 1.44em;
+  --jp-content-font-size4: 1.728em;
+  --jp-content-font-size5: 2.0736em;
+
+  /* This gives a magnification of about 125% in presentation mode over normal. */
+  --jp-content-presentation-font-size1: 17px;
+  --jp-content-heading-line-height: 1;
+  --jp-content-heading-margin-top: 1.2em;
+  --jp-content-heading-margin-bottom: 0.8em;
+  --jp-content-heading-font-weight: 500;
+
+  /* Defaults use Material Design specification */
+  --jp-content-font-color0: rgba(255, 255, 255, 1);
+  --jp-content-font-color1: rgba(255, 255, 255, 1);
+  --jp-content-font-color2: rgba(255, 255, 255, 0.7);
+  --jp-content-font-color3: rgba(255, 255, 255, 0.5);
+  --jp-content-link-color: var(--md-blue-300, #64b5f6);
+  --jp-content-link-visited-color: var(--md-purple-300, #ba68c8);
+  --jp-content-link-hover-color: var(--md-blue-400, #42a5f5);
+  --jp-content-font-family:
+    system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+
+  /*
+   * DataGrid Fonts
+   *
+   * Data grid needs higher density than other user content to accommodate large data sets.
+   */
+  --jp-datagrid-font-size: 12px;
+  --jp-datagrid-font-family: var(--jp-content-font-family);
+
+  /*
+   * Code Fonts
+   *
+   * Code font variables are used for typography of code and other monospaces content.
+   */
+
+  --jp-code-font-size: 13px;
+  --jp-code-line-height: 1.3077; /* 17px for 13px base */
+  --jp-code-padding: 5px; /* 5px for 13px base, codemirror highlighting needs integer px value */
+  --jp-code-font-family-default: menlo, consolas, 'DejaVu Sans Mono', monospace;
+  --jp-code-font-family: var(--jp-code-font-family-default);
+
+  /* This gives a magnification of about 125% in presentation mode over normal. */
+  --jp-code-presentation-font-size: 16px;
+
+  /* may need to tweak cursor width if you change font size */
+  --jp-code-cursor-width0: 1.4px;
+  --jp-code-cursor-width1: 2px;
+  --jp-code-cursor-width2: 4px;
+
+  /* Layout
+   *
+   * The following are the main layout colors use in JupyterLab. In a light
+   * theme these would go from light to dark.
+   */
+
+  --jp-layout-color0: #111;
+  --jp-layout-color1: var(--md-grey-900, #212121);
+  --jp-layout-color2: var(--md-grey-800, #424242);
+  --jp-layout-color3: var(--md-grey-700, #616161);
+  --jp-layout-color4: var(--md-grey-600, #757575);
+
+  /* Inverse Layout
+   *
+   * The following are the inverse layout colors use in JupyterLab. In a light
+   * theme these would go from dark to light.
+   */
+
+  --jp-inverse-layout-color0: white;
+  --jp-inverse-layout-color1: white;
+  --jp-inverse-layout-color2: var(--md-grey-200, #eee);
+  --jp-inverse-layout-color3: var(--md-grey-400, #bdbdbd);
+  --jp-inverse-layout-color4: var(--md-grey-600, #757575);
+
+  /* Brand/accent */
+
+  --jp-brand-color0: var(--md-blue-700, #1976d2);
+  --jp-brand-color1: var(--md-blue-500, #2196f3);
+  --jp-brand-color2: var(--md-blue-300, #64b5f6);
+  --jp-brand-color3: var(--md-blue-100, #bbdefb);
+  --jp-brand-color4: var(--md-blue-50, #e3f2fd);
+  --jp-accent-color0: var(--md-green-700, #388e3c);
+  --jp-accent-color1: var(--md-green-500, #4caf50);
+  --jp-accent-color2: var(--md-green-300, #81c784);
+  --jp-accent-color3: var(--md-green-100, #c8e6c9);
+
+  /* State colors (warn, error, success, info) */
+
+  --jp-warn-color0: var(--md-orange-700, #f57c00);
+  --jp-warn-color1: var(--md-orange-500, #ff9800);
+  --jp-warn-color2: var(--md-orange-300, #ffb74d);
+  --jp-warn-color3: var(--md-orange-100, #ffe0b2);
+  --jp-error-color0: var(--md-red-700, #d32f2f);
+  --jp-error-color1: var(--md-red-500, #f44336);
+  --jp-error-color2: var(--md-red-300, #e57373);
+  --jp-error-color3: var(--md-red-100, #ffcdd2);
+  --jp-success-color0: var(--md-green-700, #388e3c);
+  --jp-success-color1: var(--md-green-500, #4caf50);
+  --jp-success-color2: var(--md-green-300, #81c784);
+  --jp-success-color3: var(--md-green-100, #c8e6c9);
+  --jp-info-color0: var(--md-cyan-700, #0097a7);
+  --jp-info-color1: var(--md-cyan-500, #00bcd4);
+  --jp-info-color2: var(--md-cyan-300, #4dd0e1);
+  --jp-info-color3: var(--md-cyan-100, #b2ebf2);
+
+  /* Cell specific styles */
+
+  --jp-cell-padding: 5px;
+  --jp-cell-collapser-width: 8px;
+  --jp-cell-collapser-min-height: 20px;
+  --jp-cell-collapser-not-active-hover-opacity: 0.6;
+  --jp-cell-editor-background: var(--jp-layout-color1);
+  --jp-cell-editor-border-color: var(--md-grey-700, #616161);
+  --jp-cell-editor-box-shadow: inset 0 0 2px var(--md-blue-300, #64b5f6);
+  --jp-cell-editor-active-background: var(--jp-layout-color0);
+  --jp-cell-editor-active-border-color: var(--jp-brand-color1);
+  --jp-cell-prompt-width: 64px;
+  --jp-cell-prompt-font-family: var(--jp-code-font-family-default);
+  --jp-cell-prompt-letter-spacing: 0;
+  --jp-cell-prompt-opacity: 1;
+  --jp-cell-prompt-not-active-opacity: 1;
+  --jp-cell-prompt-not-active-font-color: var(--md-grey-300, #e0e0e0);
+
+  /* A custom blend of MD grey and blue 600
+   * See https://meyerweb.com/eric/tools/color-blend/#546E7A:1E88E5:5:hex */
+  --jp-cell-inprompt-font-color: #307fc1;
+
+  /* A custom blend of MD grey and orange 600
+   * https://meyerweb.com/eric/tools/color-blend/#546E7A:F4511E:5:hex */
+  --jp-cell-outprompt-font-color: #bf5b3d;
+
+  /* Notebook specific styles */
+
+  --jp-notebook-padding: 10px;
+  --jp-notebook-select-background: var(--jp-layout-color1);
+  --jp-notebook-multiselected-color: rgba(33, 150, 243, 0.24);
+
+  /* The scroll padding is calculated to fill enough space at the bottom of the
+  notebook to show one single-line cell (with appropriate padding) at the top
+  when the notebook is scrolled all the way to the bottom. We also subtract one
+  pixel so that no scrollbar appears if we have just one single-line cell in the
+  notebook. This padding is to enable a 'scroll past end' feature in a notebook.
+  */
+  --jp-notebook-scroll-padding: calc(
+    100% - var(--jp-code-font-size) * var(--jp-code-line-height) -
+      var(--jp-code-padding) - var(--jp-cell-padding) - 1px
+  );
+
+  /* The scroll padding is calculated to provide enough space at the bottom of
+     a text editor to allow the last line of code to be positioned at the top
+     of the viewport when the editor is scrolled all the way down. We also
+     subtract one pixel to avoid showing a scrollbar when the file contains
+     only a single line. This padding enables a 'scroll past end' feature in
+     text editors. */
+  --jp-editor-scroll-padding: calc(
+    100% - var(--jp-code-font-size) * var(--jp-code-line-height) -
+      var(--jp-code-padding) - 1px
+  );
+
+  /* Rendermime styles */
+
+  --jp-rendermime-error-background: rgba(244, 67, 54, 0.28);
+  --jp-rendermime-table-row-background: var(--md-grey-900, #212121);
+  --jp-rendermime-table-row-hover-background: rgba(3, 169, 244, 0.2);
+
+  /* Dialog specific styles */
+
+  --jp-dialog-background: rgba(0, 0, 0, 0.6);
+
+  /* Console specific styles */
+
+  --jp-console-padding: 10px;
+
+  /* Toolbar specific styles */
+
+  --jp-toolbar-border-color: var(--jp-border-color2);
+  --jp-toolbar-micro-height: 8px;
+  --jp-toolbar-background: var(--jp-layout-color1);
+  --jp-toolbar-box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.8);
+  --jp-toolbar-header-margin: 4px 4px 0 4px;
+  --jp-toolbar-active-background: var(--jp-layout-color0);
+
+  /* Statusbar specific styles */
+
+  --jp-statusbar-height: 24px;
+
+  /* Input field styles */
+
+  --jp-input-box-shadow: inset 0 0 2px var(--md-blue-300, #64b5f6);
+  --jp-input-active-background: var(--jp-layout-color0);
+  --jp-input-hover-background: var(--jp-layout-color2);
+  --jp-input-background: var(--md-grey-800, #424242);
+  --jp-input-border-color: var(--jp-inverse-border-color);
+  --jp-input-active-border-color: var(--jp-brand-color1);
+  --jp-input-active-box-shadow-color: rgba(19, 124, 189, 0.3);
+
+  /* General editor styles */
+
+  --jp-editor-selected-background: var(--jp-layout-color2);
+  --jp-editor-selected-focused-background: rgba(33, 150, 243, 0.24);
+  --jp-editor-cursor-color: var(--jp-ui-font-color0);
+
+  /* Code mirror specific styles */
+
+  --jp-mirror-editor-keyword-color: var(--md-green-500, #4caf50);
+  --jp-mirror-editor-atom-color: var(--md-blue-300, #64b5f6);
+  --jp-mirror-editor-number-color: var(--md-green-400, #66bb6a);
+  --jp-mirror-editor-def-color: var(--md-blue-600, #1e88e5);
+  --jp-mirror-editor-variable-color: var(--md-grey-300, #e0e0e0);
+  --jp-mirror-editor-variable-2-color: var(--md-blue-500, #2196f3);
+  --jp-mirror-editor-variable-3-color: var(--md-green-600, #43a047);
+  --jp-mirror-editor-punctuation-color: var(--md-blue-400, #42a5f5);
+  --jp-mirror-editor-property-color: var(--md-blue-400, #42a5f5);
+  --jp-mirror-editor-operator-color: #d48fff;
+  --jp-mirror-editor-comment-color: #408080;
+  --jp-mirror-editor-string-color: #ff7070;
+  --jp-mirror-editor-string-2-color: var(--md-purple-300, #ba68c8);
+  --jp-mirror-editor-meta-color: #a2f;
+  --jp-mirror-editor-qualifier-color: #555;
+  --jp-mirror-editor-builtin-color: var(--md-green-600, #43a047);
+  --jp-mirror-editor-bracket-color: #997;
+  --jp-mirror-editor-tag-color: var(--md-green-700, #388e3c);
+  --jp-mirror-editor-attribute-color: var(--md-blue-300, #64b5f6);
+  --jp-mirror-editor-header-color: var(--md-blue-500, #2196f3);
+  --jp-mirror-editor-quote-color: var(--md-green-300, #81c784);
+  --jp-mirror-editor-link-color: var(--md-blue-700, #1976d2);
+  --jp-mirror-editor-error-color: #f00;
+  --jp-mirror-editor-hr-color: #999;
+
+  /*
+    RTC user specific colors.
+    These colors are used for the cursor, username in the editor,
+    and the icon of the user.
+  */
+
+  --jp-collaborator-color1: #ad4a00;
+  --jp-collaborator-color2: #7b6a00;
+  --jp-collaborator-color3: #007e00;
+  --jp-collaborator-color4: #008772;
+  --jp-collaborator-color5: #0079b9;
+  --jp-collaborator-color6: #8b45c6;
+  --jp-collaborator-color7: #be208b;
+
+  /* Vega extension styles */
+
+  --jp-vega-background: var(--md-grey-400, #bdbdbd);
+
+  /* Sidebar-related styles */
+
+  --jp-sidebar-min-width: 250px;
+
+  /* Search-related styles */
+
+  --jp-search-selected-match-background-color: rgb(255, 225, 0);
+  --jp-search-selected-match-color: black;
+  --jp-search-unselected-match-background-color: var(
+    --jp-inverse-layout-color0
+  );
+  --jp-search-unselected-match-color: var(--jp-ui-inverse-font-color0);
+
+  /* scrollbar related styles. Supports every browser except Edge. */
+
+  /* colors based on JetBrain's Darcula theme */
+
+  --jp-scrollbar-background-color: #3f4244;
+  --jp-scrollbar-thumb-color:
+    104, 112, 114; /* need to specify thumb color as an RGB triplet */
+
+  --jp-scrollbar-endpad: 3px; /* the minimum gap between the thumb and the ends of a scrollbar */
+
+  /* hacks for setting the thumb shape. These do nothing in Firefox */
+
+  --jp-scrollbar-thumb-margin: 3.5px; /* the space in between the sides of the thumb and the track */
+  --jp-scrollbar-thumb-radius: 9px; /* set to a large-ish value for rounded endcaps on the thumb */
+
+  /* Icon colors that work well with light or dark backgrounds */
+  --jp-icon-contrast-color0: var(--md-purple-600, #8e24aa);
+  --jp-icon-contrast-color1: var(--md-green-600, #43a047);
+  --jp-icon-contrast-color2: var(--md-pink-600, #d81b60);
+  --jp-icon-contrast-color3: var(--md-blue-600, #1e88e5);
+
+  /* Button colors */
+  --jp-accept-color-normal: var(--md-blue-700, #1976d2);
+  --jp-accept-color-hover: var(--md-blue-800, #1565c0);
+  --jp-accept-color-active: var(--md-blue-900, #0d47a1);
+  --jp-accept-color-foreground: white;
+  --jp-accept-outline-color: #38a0f5;
+  --jp-warn-color-normal: var(--md-red-700, #d32f2f);
+  --jp-warn-color-hover: var(--md-red-800, #c62828);
+  --jp-warn-color-active: var(--md-red-900, #b71c1c);
+  --jp-warn-color-foreground: white;
+  --jp-warn-outline-color: var(--md-red-800, #c62828);
+  --jp-reject-color-normal: var(--md-grey-600, #757575);
+  --jp-reject-color-hover: var(--md-grey-700, #616161);
+  --jp-reject-color-active: var(--md-grey-800, #424242);
+  --jp-reject-color-foreground: white;
+  --jp-reject-outline-color: var(--md-grey-700, #616161);
+
+  /* File or activity icons and switch semantic variables */
+  --jp-jupyter-icon-color: #f37626;
+  --jp-notebook-icon-color: #f37626;
+  --jp-json-icon-color: var(--md-orange-500, #ff9800);
+  --jp-console-icon-background-color: var(--md-blue-500, #2196f3);
+  --jp-console-icon-color: white;
+  --jp-terminal-icon-background-color: var(--md-grey-200, #eee);
+  --jp-terminal-icon-color: var(--md-grey-800, #424242);
+  --jp-text-editor-icon-color: var(--md-grey-200, #eee);
+  --jp-inspector-icon-color: var(--md-grey-200, #eee);
+  --jp-switch-color: var(--md-grey-400, #bdbdbd);
+  --jp-switch-true-position-color: var(--md-orange-700, #f57c00);
+
+  /* Outline styles for focus-visible states needed for keyboard navigation.
+      2px is the minimum size required for accessibility.
+      This color is slightly lighter than --jp-brand-color1 to ensure there is
+      enough contrast on the lighter backgrounds (--jp-layout-color2).
+  */
+  --jp-focus-outline-color: #38a0f5;
+  --jp-focus-outline-width: 2px;
+}
+
+/* Completer specific styles */
+
+.jp-Completer {
+  --jp-completer-type-background0: transparent;
+  --jp-completer-type-background1: #1f77b4;
+  --jp-completer-type-background2: #ff7f0e;
+  --jp-completer-type-background3: #2ca02c;
+  --jp-completer-type-background4: #d62728;
+  --jp-completer-type-background5: #9467bd;
+  --jp-completer-type-background6: #8c564b;
+  --jp-completer-type-background7: #e377c2;
+  --jp-completer-type-background8: #7f7f7f;
+  --jp-completer-type-background9: #bcbd22;
+  --jp-completer-type-background10: #17becf;
+}
+
+/* ==========================================================================
+   Nimbus Dark — Rounded, Soft Card-Style Theme for JupyterLab 4.x
+   Original dark charcoal palette with soft rounded surfaces and blue accents.
+   ========================================================================== */
+
+:root {
+  /* Nimbus Dark — Dusty Rose (#a97685) cohesive palette */
+  --nimbus-bg-canvas: #141314;
+  --nimbus-bg-chrome: #1f1d1f;
+  --nimbus-bg-card: #232123;
+  --nimbus-bg-card-hover: #292629;
+  --nimbus-bg-editor: #191719;
+  --nimbus-bg-elevated: #2c282b;
+  --nimbus-border: #3a3439;
+  --nimbus-border-strong: #514950;
+  --nimbus-accent: #a97685;
+  --nimbus-accent-hover: #c496a3;
+  --nimbus-accent-deep: #8c5e6c;
+  --nimbus-accent-soft: rgba(169, 118, 133, 0.20);
+  --nimbus-accent-border: rgba(169, 118, 133, 0.72);
+  --nimbus-accent-glow: rgba(169, 118, 133, 0.22);
+  --nimbus-secondary: #c496a3;
+  --nimbus-secondary-soft: rgba(196, 150, 163, 0.20);
+  --nimbus-secondary-border: rgba(196, 150, 163, 0.55);
+  --nimbus-text: #ebe6e8;
+  --nimbus-text-muted: #a69ca0;
+
+  /* Radii */
+  --nimbus-r-xl: 16px;
+  --nimbus-r-lg: 12px;
+  --nimbus-r-md: 8px;
+  --nimbus-r-sm: 6px;
+  --nimbus-r-pill: 999px;
+
+  /* Override JupyterLab core surfaces */
+  --jp-layout-color0: var(--nimbus-bg-canvas);
+  --jp-layout-color1: var(--nimbus-bg-chrome);
+  --jp-layout-color2: var(--nimbus-bg-elevated);
+  --jp-layout-color3: var(--nimbus-border);
+  --jp-border-color0: var(--nimbus-border-strong);
+  --jp-border-color1: var(--nimbus-border);
+  --jp-border-color2: rgba(255, 255, 255, 0.08);
+  --jp-ui-font-color0: var(--nimbus-text);
+  --jp-ui-font-color1: var(--nimbus-text);
+  --jp-ui-font-color2: var(--nimbus-text-muted);
+  --jp-brand-color0: var(--nimbus-accent-deep);
+  --jp-brand-color1: var(--nimbus-accent);
+  --jp-brand-color2: var(--nimbus-accent-hover);
+  --jp-accent-color0: var(--nimbus-accent-deep);
+  --jp-accent-color1: var(--nimbus-accent);
+  --jp-accent-color2: var(--nimbus-accent-hover);
+  --jp-accept-color-normal: var(--nimbus-accent);
+  --jp-accept-color-hover: var(--nimbus-accent-hover);
+  --jp-accept-color-active: var(--nimbus-accent-deep);
+  --jp-warn-color0: var(--nimbus-accent-deep);
+  --jp-warn-color1: var(--nimbus-accent);
+  --jp-warn-color2: var(--nimbus-accent-hover);
+  --jp-cell-editor-background: var(--nimbus-bg-editor);
+  --jp-cell-editor-active-background: var(--nimbus-bg-editor);
+  --jp-cell-editor-border-color: var(--nimbus-border);
+  --jp-cell-editor-active-border-color: var(--nimbus-accent);
+}
+
+/* ---------- Global Chrome & Top Menu Bar ---------- */
+#jp-top-panel,
+#jp-MainLogo {
+  background: var(--nimbus-bg-chrome) !important;
+  border-bottom: 1px solid var(--nimbus-border) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.lm-MenuBar {
+  background: transparent !important;
+  border-bottom: none !important;
+  color: var(--nimbus-text) !important;
+  min-height: 27px !important;
+}
+
+/* Prevent card/border styles from leaking onto top-bar or empty toolbars */
+#jp-top-panel .jp-Toolbar,
+.jp-TopBar,
+.jp-MainPanel > .jp-Toolbar,
+.jp-Toolbar:empty {
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.lm-MenuBar-item {
+  border-radius: var(--nimbus-r-sm) !important;
+  margin: 0 1px !important;
+  padding: 2px 8px !important;
+  line-height: 22px !important;
+  transition: background-color 0.12s ease;
+}
+
+.lm-MenuBar-item:hover,
+.lm-MenuBar-item.lm-mod-active {
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+/* ---------- Sidebars & Activity Bar (Circular Icon Buttons) ---------- */
+.jp-SideBar {
+  background: var(--nimbus-bg-chrome) !important;
+  border-right: 1px solid var(--nimbus-border) !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+}
+
+.jp-SideBar.jp-mod-right {
+  border-right: none !important;
+  border-left: 1px solid var(--nimbus-border) !important;
+}
+
+.jp-SideBar .lm-TabBar-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  gap: 8px !important;
+  padding: 8px 0 !important;
+  box-sizing: border-box !important;
+}
+
+.jp-SideBar .lm-TabBar-tab {
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  flex: 0 0 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+.jp-SideBar .lm-TabBar-tab:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+.jp-SideBar .lm-TabBar-tab:hover .lm-TabBar-tabIcon svg {
+  fill: var(--nimbus-secondary) !important;
+}
+
+.jp-SideBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-accent) !important;
+  border-radius: 50% !important;
+}
+
+.jp-SideBar .lm-TabBar-tabIcon {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.jp-SideBar .lm-TabBar-tabIcon svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.jp-SideBar .lm-TabBar-tabLabel {
+  display: none !important;
+}
+
+.jp-SideBar .lm-TabBar-tab.lm-mod-current .lm-TabBar-tabIcon svg {
+  fill: var(--nimbus-accent) !important;
+}
+
+.jp-SidePanel,
+.jp-FileBrowser {
+  background: var(--nimbus-bg-chrome) !important;
+}
+
+/* Single-row File Browser toolbar */
+.jp-FileBrowser .jp-Toolbar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 6px 6px 4px 6px !important;
+  padding: 0 !important;
+  min-height: 32px !important;
+  width: calc(100% - 12px) !important;
+  box-sizing: border-box !important;
+}
+
+.jp-FileBrowser .jp-Toolbar::part(positioning-region) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  row-gap: 0 !important;
+  column-gap: 2px !important;
+}
+
+.jp-FileBrowser .jp-Toolbar-item {
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.jp-FileBrowser .jp-Toolbar-item:first-child,
+.jp-FileBrowser .jp-CommandToolbarButton {
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.jp-FileBrowser .jp-DirListing-content {
+  padding: 4px 6px !important;
+}
+
+.jp-DirListing-item {
+  border-radius: var(--nimbus-r-md) !important;
+  margin: 2px 2px !important;
+  padding: 5px 8px !important;
+  transition: background-color 0.12s ease;
+}
+
+.jp-DirListing-item:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+.jp-DirListing-item.jp-mod-selected {
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-text) !important;
+  outline: none !important;
+}
+
+.jp-DirListing-item.jp-mod-selected:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--nimbus-accent-border) !important;
+}
+
+/* Keep running notebook dot bright green even when selected! */
+.jp-DirListing-item.jp-mod-running .jp-DirListing-itemIcon::before,
+.jp-DirListing-item.jp-mod-running.jp-mod-selected .jp-DirListing-itemIcon::before {
+  color: var(--jp-success-color1, #4caf50) !important;
+}
+
+/* File browser filter input — single responsive pill, zero double box, zero clipping */
+.jp-FileBrowser-filterToolbar {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0 8px !important;
+}
+
+.jp-FileBrowser .jp-FileBrowser-filterBox,
+.jp-FileBrowser .jp-FileBrowser-filterBox.jp-Toolbar-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 0 !important;
+  box-sizing: border-box !important;
+}
+
+.jp-FileBrowser .jp-FilterBox {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 4px 0 6px 0 !important;
+  padding: 0 12px !important;
+  height: 30px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-bg-editor) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.jp-FileBrowser .jp-FilterBox::part(root),
+.jp-FileBrowser .jp-FilterBox::part(control) {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--nimbus-text) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.jp-FileBrowser .jp-FilterBox:focus-within {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-FileBrowser .jp-FilterBox input,
+.jp-FileBrowser .jp-FilterBox .jp-InputGroup input {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--nimbus-text) !important;
+  font-size: 12px !important;
+}
+
+.jp-FileBrowser .jp-FilterBox .jp-InputGroup {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.jp-InputGroup input {
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-bg-editor) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  padding: 4px 12px !important;
+  color: var(--nimbus-text) !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove bright blue shadow-DOM focus outline on JupyterLab 4 <jp-button> controls */
+jp-button::part(control):focus-visible,
+.jp-ToolbarButtonComponent::part(control):focus-visible {
+  outline: 2px solid var(--nimbus-accent-border) !important;
+  outline-offset: 1px !important;
+  border-radius: var(--nimbus-r-md) !important;
+}
+
+/* Primary "+" launcher button (JupyterLab 4 <jp-button> Web Component) */
+.jp-FileBrowser jp-button[data-command="launcher:create"],
+.jp-FileBrowser .jp-ToolbarButtonComponent[data-command="launcher:create"],
+.jp-FileBrowser button[data-command="launcher:create"],
+.jp-Button.jp-mod-styled.jp-mod-accept {
+  background: var(--nimbus-accent) !important;
+  color: #131314 !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  font-weight: 600 !important;
+  border: none !important;
+  width: 48px !important;
+  min-width: 40px !important;
+  max-width: 52px !important;
+  padding: 0 8px !important;
+}
+
+.jp-FileBrowser jp-button[data-command="launcher:create"] svg,
+.jp-FileBrowser .jp-ToolbarButtonComponent[data-command="launcher:create"] svg {
+  fill: #131314 !important;
+}
+
+.jp-FileBrowser jp-button[data-command="launcher:create"]:hover,
+.jp-FileBrowser button[data-command="launcher:create"]:hover,
+.jp-Button.jp-mod-styled.jp-mod-accept:hover {
+  background: var(--nimbus-secondary) !important;
+  color: #131314 !important;
+}
+
+/* ---------- Main Area Tab Bar ---------- */
+#jp-main-dock-panel {
+  padding: 0 !important;
+}
+
+.jp-MainAreaWidget > .lm-TabBar,
+#jp-main-dock-panel .lm-TabBar {
+  background: var(--nimbus-bg-chrome) !important;
+  border-bottom: 1px solid var(--nimbus-border) !important;
+  padding: 0 8px !important;
+  min-height: 30px !important;
+}
+
+#jp-main-dock-panel .lm-TabBar-tab {
+  border-top-left-radius: var(--nimbus-r-md) !important;
+  border-top-right-radius: var(--nimbus-r-md) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  margin-right: 4px !important;
+  padding: 0 10px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  line-height: 26px !important;
+  color: var(--nimbus-text-muted) !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#jp-main-dock-panel .lm-TabBar-tab:hover {
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+#jp-main-dock-panel .lm-TabBar-tab.lm-mod-current {
+  background: var(--nimbus-bg-canvas) !important;
+  color: var(--nimbus-text) !important;
+  border-color: var(--nimbus-border) !important;
+  box-shadow: inset 0 2px 0 var(--nimbus-accent) !important;
+}
+
+/* Remove JupyterLab's default bright blue ::before bar on active tab */
+#jp-main-dock-panel .lm-TabBar-tab.lm-mod-current::before,
+.lm-TabBar-tab.lm-mod-current::before,
+.jp-mod-current::before {
+  display: none !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* ---------- Notebook Toolbar Pill ---------- */
+.jp-NotebookPanel > .jp-Toolbar {
+  background: var(--nimbus-bg-chrome) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  margin: 8px 16px 4px 16px !important;
+  width: calc(100% - 32px) !important;
+  box-sizing: border-box !important;
+  padding: 2px 14px !important;
+  min-height: 36px !important;
+  gap: 2px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+.jp-ToolbarButtonComponent,
+.jp-Button {
+  border-radius: var(--nimbus-r-sm) !important;
+  transition: background-color 0.12s ease;
+}
+
+.jp-ToolbarButtonComponent:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* ---------- Notebook Canvas ---------- */
+.jp-NotebookPanel-notebook,
+.jp-Notebook {
+  background: var(--nimbus-bg-canvas) !important;
+  padding: 28px 28px 96px 28px !important;
+}
+
+/* ---------- Card Cells ---------- */
+.jp-Notebook .jp-Cell {
+  background: var(--nimbus-bg-card) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  border-radius: var(--nimbus-r-lg) !important;
+  margin: 18px auto !important;
+  padding: 10px 14px 10px 10px !important;
+  max-width: 1120px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.jp-Notebook .jp-Cell:hover {
+  background: var(--nimbus-bg-card-hover) !important;
+  border-color: var(--nimbus-secondary-border) !important;
+}
+
+.jp-Notebook .jp-Cell.jp-mod-selected,
+.jp-Notebook .jp-Cell.jp-mod-active {
+  border-color: var(--nimbus-accent-border) !important;
+  box-shadow: 0 0 0 1px var(--nimbus-accent-glow), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ---------- "Click to add a cell." Footer Pill (Always visible, centered) ---------- */
+.jp-Notebook-footer {
+  opacity: 0.72 !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 18px auto 0 auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 8px 16px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  border: 1px dashed var(--nimbus-border-strong) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: var(--nimbus-text-muted) !important;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease !important;
+}
+
+.jp-Notebook-footer:hover {
+  opacity: 1 !important;
+  border-color: var(--nimbus-accent) !important;
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+/* Soften collapser gutters */
+.jp-Cell .jp-Collapser,
+.jp-Cell.jp-mod-active .jp-Collapser,
+.jp-Cell.jp-mod-selected .jp-Collapser {
+  background: transparent !important;
+  width: 6px !important;
+  border-radius: var(--nimbus-r-pill) !important;
+}
+
+.jp-Cell .jp-Collapser:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* ---------- Code Editor Inside Cell ---------- */
+.jp-Cell .jp-InputArea-editor {
+  background: var(--nimbus-bg-editor) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: var(--nimbus-r-md) !important;
+  padding: 6px 10px !important;
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.jp-Cell.jp-mod-editMode .jp-InputArea-editor,
+.jp-Cell .jp-InputArea-editor:focus-within {
+  border-color: var(--nimbus-accent-border) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+/* Execution count prompt */
+.jp-InputPrompt,
+.jp-OutputPrompt {
+  color: var(--nimbus-text-muted) !important;
+  font-size: 12px !important;
+  min-width: 52px !important;
+  padding-right: 10px !important;
+}
+
+/* ---------- Cell Execution Indicator (driven by data-nimbus-state in src/index.ts) ---------- */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state]::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Idle / never executed: subtle hollow ring */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="idle"]::before {
+  border: 2px solid var(--nimbus-border-strong);
+  background: transparent;
+}
+
+/* Running ([*]): smooth spinning dusty-rose ring */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="running"]::before {
+  border: 2px solid var(--nimbus-accent-soft);
+  border-top-color: var(--nimbus-accent);
+  border-right-color: var(--nimbus-accent-hover);
+  animation: nimbus-spin 0.85s linear infinite;
+}
+
+/* Completed ([N]): soft circle with crisp centered SVG tick animation */
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::before {
+  border: 2px solid var(--nimbus-accent);
+  background: var(--nimbus-accent-soft);
+  animation: nimbus-circle-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jp-CodeCell .jp-InputPrompt[data-nimbus-state="done"]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23c496a3%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3.2 8.4l3.1 3.1 6.5-6.6%27/%3E%3C/svg%3E");
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  animation: nimbus-tick-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes nimbus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nimbus-circle-pop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nimbus-tick-in {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Output Area ---------- */
+.jp-OutputArea {
+  margin-top: 6px !important;
+}
+
+.jp-OutputArea-output {
+  border-radius: var(--nimbus-r-md) !important;
+  background: transparent !important;
+}
+
+.jp-OutputArea-output pre {
+  border-radius: var(--nimbus-r-sm) !important;
+  padding: 6px 10px !important;
+  color: var(--nimbus-text) !important;
+}
+
+/* ---------- Floating Cell Action Toolbar (Colab-style above top-right edge) ---------- */
+.jp-Notebook .jp-Cell,
+.jp-Cell .jp-Cell-inputWrapper,
+.jp-Cell .jp-InputArea {
+  position: relative !important;
+  overflow: visible !important;
+  contain: style !important;
+}
+
+.jp-cell-toolbar {
+  position: absolute !important;
+  top: 2px !important;
+  right: 6px !important;
+  z-index: 20 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-width: 30px !important;
+  overflow: hidden !important;
+  display: none;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  background: var(--nimbus-bg-elevated) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.40) !important;
+  gap: 2px;
+  cursor: pointer;
+  transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), padding 0.2s ease, border-color 0.18s ease !important;
+}
+
+/* Compact "•••" indicator when collapsed */
+.jp-cell-toolbar::after {
+  content: '•••';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--nimbus-text-muted);
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.jp-cell-toolbar .jp-Toolbar-item {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+/* Expand leftward on hover */
+.jp-cell-toolbar:hover {
+  max-width: 240px !important;
+  padding: 0 6px !important;
+  border-color: var(--nimbus-accent-border) !important;
+}
+
+.jp-cell-toolbar:hover::after {
+  opacity: 0;
+}
+
+.jp-cell-toolbar:hover .jp-Toolbar-item {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Show compact pill on active or hovered cell */
+.jp-Cell.jp-mod-active .jp-cell-toolbar,
+.jp-Cell:hover .jp-cell-toolbar {
+  display: flex !important;
+}
+
+.jp-cell-toolbar .jp-ToolbarButtonComponent {
+  border-radius: var(--nimbus-r-pill) !important;
+  width: 26px !important;
+  height: 26px !important;
+}
+
+/* ---------- Menus, Dialogs, Completer, Command Palette ---------- */
+.lm-Menu,
+.jp-Dialog-content,
+.jp-Completer,
+.lm-CommandPalette {
+  background: var(--nimbus-bg-elevated) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  border-radius: var(--nimbus-r-lg) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden;
+}
+
+.lm-Menu {
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.lm-Menu-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.lm-Menu-item {
+  border-radius: var(--nimbus-r-md) !important;
+  margin: 1px 0 !important;
+  padding: 0 6px !important;
+  color: var(--nimbus-text) !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+.lm-Menu-item.lm-mod-active {
+  background: var(--nimbus-accent-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.lm-Menu-item[data-type="separator"] > div::after {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin: 4px 8px !important;
+}
+
+.jp-HTMLSelect {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-bg-elevated) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+  height: 24px !important;
+  box-sizing: border-box !important;
+}
+
+.jp-HTMLSelect select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  background: transparent !important;
+  color: var(--nimbus-text) !important;
+  border: none !important;
+  padding: 0 24px 0 12px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  outline: none !important;
+}
+
+.jp-HTMLSelect span {
+  position: absolute !important;
+  pointer-events: none !important;
+  top: 50% !important;
+  right: 8px !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.jp-HTMLSelect span svg {
+  position: static !important;
+  display: block !important;
+}
+
+/* ---------- Launcher Cards ---------- */
+.jp-Launcher {
+  background: var(--nimbus-bg-canvas) !important;
+}
+
+.jp-LauncherCard {
+  background: var(--nimbus-bg-card) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  border-radius: var(--nimbus-r-lg) !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.jp-LauncherCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--nimbus-secondary) !important;
+  box-shadow: 0 6px 20px rgba(169, 118, 133, 0.20) !important;
+}
+
+/* ---------- Status Bar ---------- */
+#jp-bottom-panel,
+#jp-main-statusbar,
+.jp-StatusBar,
+.jp-StatusBar-Widget {
+  background: var(--nimbus-bg-chrome) !important;
+  border-top: 1px solid var(--nimbus-border) !important;
+  color: var(--nimbus-text-muted) !important;
+}
+
+.jp-StatusBar-Item {
+  color: var(--nimbus-text-muted) !important;
+  padding: 0 6px !important;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: var(--nimbus-r-pill);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nimbus-secondary);
+}
+
+/* ==========================================================================
+   Global Nimbus Polish — Removes remaining square corners & stray blue rings
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--nimbus-accent);
+}
+
+/* Remove browser-default bright blue focus outlines everywhere (except menu containers) */
+*:focus-visible {
+  outline: 2px solid var(--nimbus-accent-border) !important;
+  outline-offset: 1px !important;
+}
+
+.lm-Menu:focus,
+.lm-Menu:focus-visible,
+.lm-MenuBar:focus,
+.lm-MenuBar:focus-visible,
+[role="menu"]:focus,
+[role="menu"]:focus-visible {
+  outline: none !important;
+}
+
+/* 1. Tab bar "+" add button -> clean circle */
+#jp-main-dock-panel .lm-TabBar-addButton {
+  border-radius: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  margin: auto 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background: transparent !important;
+  transition: background-color 0.14s ease !important;
+}
+
+#jp-main-dock-panel .lm-TabBar-addButton:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* 2. Native selects, options, inputs & checkboxes */
+select,
+.jp-HTMLSelect select {
+  color-scheme: dark;
+  accent-color: var(--nimbus-accent);
+}
+
+select option {
+  background: var(--nimbus-bg-elevated) !important;
+  color: var(--nimbus-text) !important;
+}
+
+select option:checked,
+select option:hover {
+  background: var(--nimbus-accent) !important;
+  color: #141314 !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--nimbus-accent) !important;
+  cursor: pointer;
+}
+
+/* 3. Running Terminals & Kernels panel */
+.jp-RunningSessions-sectionHeader button,
+.jp-RunningSessions-shutdownAll,
+.jp-RunningSessions-sectionHeader jp-button {
+  color: var(--nimbus-accent-hover) !important;
+  border-radius: var(--nimbus-r-pill) !important;
+  padding: 2px 8px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+.jp-RunningSessions-sectionHeader button:hover,
+.jp-RunningSessions-shutdownAll:hover {
+  background: var(--nimbus-secondary-soft) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.jp-RunningSessions-item {
+  border-radius: var(--nimbus-r-md) !important;
+  margin: 1px 4px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  transition: background-color 0.12s ease !important;
+}
+
+/* Only highlight the innermost hovered item (prevents nested triple boxes) */
+.jp-RunningSessions-item:hover:not(:has(.jp-RunningSessions-item:hover)) {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+/* Avoid double dark box inside Running Sessions list row */
+.jp-RunningSessions-item > .jp-RunningSessions-itemLabel,
+.jp-RunningSessions-item > span,
+.jp-RunningSessions-item .jp-RunningSessions-itemDetail {
+  background: transparent !important;
+}
+
+.jp-RunningSessions-itemShutdown {
+  border-radius: 50% !important;
+}
+
+/* 4. Debugger & Property Inspector inputs, dropdowns, tag pills & metadata boxes */
+.jp-DebuggerSidebar input,
+.jp-DebuggerSidebar select,
+.jp-DebuggerSources-header input,
+.jp-DebuggerSources-header .jp-FilterBox,
+.jp-PropertyInspector input,
+.jp-PropertyInspector select,
+.jp-NotebookTools input,
+.jp-NotebookTools select,
+.jp-NotebookTools-editor,
+.jp-NotebookTools textarea {
+  border-radius: var(--nimbus-r-pill) !important;
+  border-color: var(--nimbus-border) !important;
+  background-color: var(--nimbus-bg-editor) !important;
+  color: var(--nimbus-text) !important;
+}
+
+.jp-DebuggerVariables-header button,
+.jp-DebuggerVariables-header jp-button {
+  border-radius: var(--nimbus-r-md) !important;
+}
+
+.jp-ActiveCellTool-Cell,
+.jp-ActiveCellTool-Cell .jp-InputArea-editor {
+  border-radius: var(--nimbus-r-md) !important;
+  border-color: var(--nimbus-border) !important;
+  overflow: hidden !important;
+}
+
+.jp-PropertyInspector input:focus,
+.jp-PropertyInspector select:focus,
+.jp-NotebookTools input:focus,
+.jp-NotebookTools select:focus,
+.jp-DebuggerSidebar input:focus {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+  outline: none !important;
+}
+
+.jp-Tag,
+.jp-AddTag {
+  border-radius: var(--nimbus-r-pill) !important;
+}
+
+.jp-JSONEditor-host {
+  border-radius: var(--nimbus-r-md) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  overflow: hidden !important;
+}
+
+/* 5. Status bar items & popovers ("Go to cell/line", "No notifications") */
+.jp-StatusBar-Item,
+.jp-StatusBar-Item .jp-StatusBar-GroupItem {
+  border-radius: var(--nimbus-r-pill) !important;
+  margin: 1px 2px !important;
+  transition: background-color 0.12s ease !important;
+}
+
+.jp-StatusBar-Item:hover {
+  background: var(--nimbus-secondary-soft) !important;
+}
+
+.jp-StatusBar-Item:focus-visible,
+.jp-StatusBar-Item button:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--nimbus-accent) !important;
+}
+
+.jp-Popover-content,
+.jp-lineForm-wrapper,
+.jp-notification-popover,
+.jp-StatusBar-Popup {
+  border-radius: var(--nimbus-r-lg) !important;
+  border: 1px solid var(--nimbus-border) !important;
+  background: var(--nimbus-bg-elevated) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+}
+
+.jp-lineForm-wrapper input,
+.jp-lineForm-input {
+  border-radius: var(--nimbus-r-pill) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
+  background: var(--nimbus-bg-editor) !important;
+  color: var(--nimbus-text) !important;
+  padding: 2px 10px !important;
+  outline: none !important;
+}
+
+.jp-lineForm-wrapper input:focus,
+.jp-lineForm-input:focus {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-lineForm-button {
+  border-radius: var(--nimbus-r-pill) !important;
+  background: var(--nimbus-accent) !important;
+  color: #141314 !important;
+  border: none !important;
+}
+
+.jp-lineForm-button:hover {
+  background: var(--nimbus-accent-hover) !important;
+}
+
+/* 6. Dialogs (Select Kernel, etc.) — pill buttons & rounded select */
+.jp-Dialog-content {
+  border-radius: var(--nimbus-r-xl) !important;
+}
+
+.jp-Dialog-body {
+  background: transparent !important;
+  border-radius: var(--nimbus-r-lg) !important;
+}
+
+.jp-Dialog-footer .jp-Dialog-button {
+  border-radius: var(--nimbus-r-pill) !important;
+  padding: 0 18px !important;
+  outline: none !important;
+}
+
+.jp-Dialog-footer .jp-Dialog-button:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+.jp-Dialog-content .jp-select-wrapper,
+.jp-Dialog-content .jp-HTMLSelect {
+  border-radius: var(--nimbus-r-pill) !important;
+  border: 1px solid var(--nimbus-border-strong) !important;
+  background: var(--nimbus-bg-editor) !important;
+}
+
+.jp-Dialog-content .jp-HTMLSelect:focus-within {
+  border-color: var(--nimbus-accent) !important;
+  box-shadow: 0 0 0 2px var(--nimbus-accent-soft) !important;
+}
+
+
+
