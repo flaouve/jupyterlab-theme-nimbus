@@ -13,7 +13,6 @@
   ],
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "style": "style/index.css",
   "files": [
     "lib/**/*.{d.ts,eot,gif,html,jpg,js,js.map,json,png,svg,woff2,ttf}",
     "style/**/*.{css,js,eot,gif,html,jpg,json,png,svg,woff2,ttf}"
@@ -38,9 +37,8 @@
     "themePath": "style",
     "outputDir": "jupyterlab_theme_nimbus/labextension",
     "_build": {
-      "load": "static/remoteEntry.4cbea10f3b943e969d70.js",
-      "extension": "./extension",
-      "style": "./style"
+      "load": "static/remoteEntry.14cd1232e970cc02ee3b.js",
+      "extension": "./extension"
     }
   }
 }

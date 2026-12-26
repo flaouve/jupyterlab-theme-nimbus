@@ -15,9 +15,6 @@ const moduleMap = {
 	},
 	"./extension": () => {
 		return __webpack_require__.e("lib_index_js").then(() => (() => ((__webpack_require__(/*! ./lib/index.js */ "./lib/index.js")))));
-	},
-	"./style": () => {
-		return Promise.all([__webpack_require__.e("vendors-node_modules_css-loader_dist_cjs_js_node_modules_jupyterlab_theme-dark-extension_styl-71fa3e"), __webpack_require__.e("style_index_css")]).then(() => (() => ((__webpack_require__(/*! ./style/index.css */ "./style/index.css")))));
 	}
 };
 const get = (module, getScope) => {
@@ -63,7 +60,7 @@ __webpack_require__.d(exports, {
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
 /******/ 		var module = __webpack_module_cache__[moduleId] = {
-/******/ 			id: moduleId,
+/******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
 /******/ 		};
@@ -88,16 +85,6 @@ __webpack_require__.d(exports, {
 /******/ 	__webpack_require__.c = __webpack_module_cache__;
 /******/ 	
 /************************************************************************/
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = (module) => {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			() => (module['default']) :
-/******/ 			() => (module);
-/******/ 		__webpack_require__.d(getter, { a: getter });
-/******/ 		return getter;
-/******/ 	};
-/******/ 	
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	// define getter/value functions for harmony exports
 /******/ 	__webpack_require__.d = (exports, definition) => {
@@ -121,7 +108,7 @@ __webpack_require__.d(exports, {
 /******/ 	
 /******/ 	/* webpack/runtime/get javascript chunk filename */
 /******/ 	// This function allow to reference async chunks
-/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + {"lib_index_js":"9258832c4cbeaf5c3a35","vendors-node_modules_css-loader_dist_cjs_js_node_modules_jupyterlab_theme-dark-extension_styl-71fa3e":"79d468a0086b94200393","style_index_css":"f384df874cf400f607e6"}[chunkId] + ".js");
+/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + "0cd56553b1820d25e502" + ".js");
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
 /******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
@@ -405,7 +392,7 @@ __webpack_require__.d(exports, {
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
-/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI) || self.location.href;
+/******/ 		// no baseURI
 /******/ 		
 /******/ 		// object to store loaded and loading chunks
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
@@ -492,9 +479,6 @@ __webpack_require__.d(exports, {
 /******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(0, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
 /******/ 	})();
 /******/ 	
-/******/ 	/* webpack/runtime/nonce */
-/******/ 	__webpack_require__.nc = undefined;
-/******/ 	
 /************************************************************************/
 /******/ 	
 /******/ 	// module cache are used so entry inlining is disabled
@@ -505,4 +489,4 @@ __webpack_require__.d(exports, {
 /******/ 	
 /******/ })()
 ;
-//# sourceMappingURL=remoteEntry.4cbea10f3b943e969d70.js.map
+//# sourceMappingURL=remoteEntry.14cd1232e970cc02ee3b.js.map

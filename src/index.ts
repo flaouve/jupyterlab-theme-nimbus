@@ -4,6 +4,8 @@ import {
 } from '@jupyterlab/application';
 import { IThemeManager } from '@jupyterlab/apputils';
 
+let promptObserver: MutationObserver | null = null;
+
 function updatePromptState(el: HTMLElement): void {
   const text = (el.textContent ?? '').trim();
   let nextState: 'idle' | 'running' | 'done' | null = null;
@@ -22,13 +24,17 @@ function updatePromptState(el: HTMLElement): void {
 }
 
 function attachPromptObserver(): void {
+  if (promptObserver) {
+    return;
+  }
+
   const scan = (root: ParentNode) => {
     root.querySelectorAll<HTMLElement>('.jp-CodeCell .jp-InputPrompt').forEach(updatePromptState);
   };
 
   scan(document);
 
-  const observer = new MutationObserver(mutations => {
+  promptObserver = new MutationObserver(mutations => {
     for (const m of mutations) {
       if (m.type === 'characterData') {
         const parent = m.target.parentElement;
@@ -48,11 +54,21 @@ function attachPromptObserver(): void {
     }
   });
 
-  observer.observe(document.body, {
+  promptObserver.observe(document.body, {
     childList: true,
     subtree: true,
     characterData: true
   });
+}
+
+function detachPromptObserver(): void {
+  if (promptObserver) {
+    promptObserver.disconnect();
+    promptObserver = null;
+  }
+  document
+    .querySelectorAll<HTMLElement>('.jp-CodeCell .jp-InputPrompt[data-nimbus-state]')
+    .forEach(el => el.removeAttribute('data-nimbus-state'));
 }
 
 const plugin: JupyterFrontEndPlugin<void> = {
@@ -67,11 +83,15 @@ const plugin: JupyterFrontEndPlugin<void> = {
       name: 'Nimbus Dark',
       isLight: false,
       themeScrollbars: true,
-      load: () => manager.loadCSS(style),
-      unload: () => Promise.resolve(undefined)
+      load: () => {
+        attachPromptObserver();
+        return manager.loadCSS(style);
+      },
+      unload: () => {
+        detachPromptObserver();
+        return Promise.resolve(undefined);
+      }
     });
-
-    attachPromptObserver();
   }
 };
 

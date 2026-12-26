@@ -124,8 +124,7 @@
           "filename": "remoteEntry.[contenthash].js",
           "exposes": {
             "./index": "/home/deniz/Projects/jupyterlab-theme-nimbus/lib/index.js",
-            "./extension": "/home/deniz/Projects/jupyterlab-theme-nimbus/lib/index.js",
-            "./style": "/home/deniz/Projects/jupyterlab-theme-nimbus/style/index.css"
+            "./extension": "/home/deniz/Projects/jupyterlab-theme-nimbus/lib/index.js"
           },
           "shared": {
             "@jupyterlab/application": {

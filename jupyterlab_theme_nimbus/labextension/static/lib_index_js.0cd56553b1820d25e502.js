@@ -13,6 +13,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _jupyterlab_apputils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @jupyterlab/apputils */ "webpack/sharing/consume/default/@jupyterlab/apputils");
 
+let promptObserver = null;
 function updatePromptState(el) {
     const text = (el.textContent ?? '').trim();
     let nextState = null;
@@ -30,11 +31,14 @@ function updatePromptState(el) {
     }
 }
 function attachPromptObserver() {
+    if (promptObserver) {
+        return;
+    }
     const scan = (root) => {
         root.querySelectorAll('.jp-CodeCell .jp-InputPrompt').forEach(updatePromptState);
     };
     scan(document);
-    const observer = new MutationObserver(mutations => {
+    promptObserver = new MutationObserver(mutations => {
         for (const m of mutations) {
             if (m.type === 'characterData') {
                 const parent = m.target.parentElement;
@@ -55,11 +59,20 @@ function attachPromptObserver() {
             }
         }
     });
-    observer.observe(document.body, {
+    promptObserver.observe(document.body, {
         childList: true,
         subtree: true,
         characterData: true
     });
+}
+function detachPromptObserver() {
+    if (promptObserver) {
+        promptObserver.disconnect();
+        promptObserver = null;
+    }
+    document
+        .querySelectorAll('.jp-CodeCell .jp-InputPrompt[data-nimbus-state]')
+        .forEach(el => el.removeAttribute('data-nimbus-state'));
 }
 const plugin = {
     id: 'jupyterlab-theme-nimbus:plugin',
@@ -72,10 +85,15 @@ const plugin = {
             name: 'Nimbus Dark',
             isLight: false,
             themeScrollbars: true,
-            load: () => manager.loadCSS(style),
-            unload: () => Promise.resolve(undefined)
+            load: () => {
+                attachPromptObserver();
+                return manager.loadCSS(style);
+            },
+            unload: () => {
+                detachPromptObserver();
+                return Promise.resolve(undefined);
+            }
         });
-        attachPromptObserver();
     }
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (plugin);
@@ -84,4 +102,4 @@ const plugin = {
 /***/ }
 
 }]);
-//# sourceMappingURL=lib_index_js.9258832c4cbeaf5c3a35.js.map
+//# sourceMappingURL=lib_index_js.0cd56553b1820d25e502.js.map
